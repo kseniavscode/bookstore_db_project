@@ -348,15 +348,17 @@ def staff_view(request):
             elif act == 'update':
                 uid = int(request.POST.get('user_id'))
                 uname = request.POST.get('username', '').strip()
-                pwd = request.POST.get('password_hash', '').strip()
+                new_pwd = request.POST.get('password_hash', '').strip()
                 role = request.POST.get('role')
+                
                 u = SystemUser.objects.get(id=uid)
                 u.username = uname
-                u.password_hash = pwd
+                if new_pwd:
+                    u.password_hash = new_pwd
                 u.role = role
                 u.save()
-                log_action(admin_id, 'UPDATE', 'system_user', f'Обновлён пользователь ID={uid} ({uname}, {role})', uid)
-                message = f'Данные пользователя ID={uid} обновлены.'
+                log_action(admin_id, 'UPDATE', 'system_user', f'Обновлён сотрудник ID={uid} ({uname}, {role})', uid)
+                message = f'Данные сотрудника «{uname}» успешно обновлены.'
             elif act == 'delete':
                 uid = int(request.POST.get('user_id'))
                 if uid == admin_id:

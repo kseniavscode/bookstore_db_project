@@ -1,40 +1,171 @@
-.staff_toolbar {
+.hidden {
+    display: none !important;
+}
+
+/* Верхняя панель управления сотрудниками */
+.staff_header_panel {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
-    gap: 12px;
+    margin-bottom: 24px;
     flex-wrap: wrap;
+    gap: 16px;
+    border-bottom: 2px solid #610303;
+    padding-bottom: 12px;
 }
 
-.staff_tabs {
-    display: flex;
-    gap: 10px;
+.staff_header_panel .page_heading {
+    margin: 0;
+    padding: 0;
+    border-bottom: none;
 }
 
-.inline_input {
-    width: 100%;
-    padding: 7px 10px;
-    border: 1px solid #c7bdb5;
-    border-radius: 4px;
-    font-family: inherit;
-    font-size: 14px;
-    color: #472801;
+.staff_subtitle {
+    margin: 4px 0 0 0;
+    font-size: 13px;
+    color: #5c401c;
+}
+
+.btn_add_staff {
+    padding: 11px 22px;
+    font-size: 15px;
+    box-shadow: 0 4px 10px rgba(97, 3, 3, 0.2);
+}
+
+/* Оформление таблицы */
+.staff_table_container {
     background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 6px 16px rgba(71, 40, 1, 0.1);
+    overflow: hidden;
+    border: 1px solid rgba(71, 40, 1, 0.15);
 }
 
-.inline_input:focus {
-    outline: none;
-    border-color: #610303;
+.th_id {
+    width: 90px;
+    text-align: center;
 }
 
-.actions_cell {
+.th_username {
+    width: 35%;
+}
+
+.th_role {
+    width: 25%;
+}
+
+.th_actions {
+    text-align: right;
+    padding-right: 20px;
+}
+
+.td_id {
+    text-align: center;
+    color: #610303;
+}
+
+.td_actions {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.delete_form_inline {
+    display: inline-block;
+    margin-left: 6px;
+}
+
+.td_empty {
+    text-align: center;
+    padding: 30px;
+    color: #5c401c;
+}
+
+/* ========================================================= */
+/* СТИЛИ МОДАЛЬНОГО ОКНА (WB / Ozon Partners UX-Pattern)     */
+/* ========================================================= */
+.modal_overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(71, 40, 1, 0.55);
+    backdrop-filter: blur(2px);
+    z-index: 2000;
     display: flex;
-    gap: 8px;
     align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeInModal 0.2s ease-out;
 }
 
-.add_row {
-    background-color: #faf8f7;
-    border-top: 2px solid #472801;
+.modal_card {
+    background-color: #ffffff;
+    border: 2px solid #472801;
+    border-top: 6px solid #610303;
+    border-radius: 8px;
+    box-shadow: 0 12px 35px rgba(71, 40, 1, 0.35);
+    width: 100%;
+    max-width: 520px;
+    padding: 26px 30px;
+}
+
+.modal_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e6dfd8;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+.modal_title {
+    margin: 0;
+    color: #472801;
+    font-size: 22px;
+}
+
+.modal_close_btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    line-height: 1;
+    color: #610303;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.modal_close_btn:hover {
+    transform: scale(1.15);
+}
+
+.modal_form {
+    display: flex;
+    flex-direction: column;
+}
+
+.field_label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #472801;
+}
+
+.field_hint {
+    display: block;
+    font-size: 12px;
+    color: #7b5f0c;
+    margin-top: 4px;
+}
+
+.modal_actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid #f0ebe6;
+}
+
+@keyframes fadeInModal {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
