@@ -38,7 +38,6 @@
     {% if request.session.role == 'Admin' or request.session.role == 'Manager' or request.session.role == 'Client' %}
     <nav class="staff_subnav">
         <div class="staff_subnav_inner">
-            <span class="subnav_label">Панель управления:</span>
             <a href="{% url 'catalog' %}" class="subnav_link">Каталог</a>
             {% if request.session.role == 'Admin' or request.session.role == 'Manager' %}
                 <a href="{% url 'orders' %}" class="subnav_link">Заказы</a>
