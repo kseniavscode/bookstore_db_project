@@ -434,7 +434,7 @@ def book_cover_view(request, isbn):
     book = Book.objects.filter(isbn=isbn).first()
     if book and book.cover:
         return HttpResponse(bytes(book.cover), content_type='image/jpeg')
-    return redirect('/static/img/default_cover.svg')
+    return redirect('/static/img/default_cover.png')
 
 
 def lookup_isbn_view(request):
@@ -609,7 +609,7 @@ def books_manage_view(request):
             if act == 'restock':
                 isbn = re.sub(r'\D', '', request.POST.get('isbn', ''))[:13]
                 add_qty = int(request.POST.get('add_quantity', 0))
-                new_price = float(request.POST.get('price'))
+                new_price = round(float(request.POST.get('price')), 2)
                 book = Book.objects.get(isbn=isbn)
                 book.quantity += max(0, add_qty)
                 book.price = new_price
@@ -620,7 +620,7 @@ def books_manage_view(request):
             elif act == 'add':
                 isbn = re.sub(r'\D', '', request.POST.get('isbn', ''))[:13]
                 title = request.POST.get('title', '').strip()[:150]
-                price = float(request.POST.get('price'))
+                price = round(float(request.POST.get('price')), 2)
                 qty = int(request.POST.get('quantity'))
                 lang_id = int(request.POST.get('language_id'))
                 imprint_name = request.POST.get('imprint_name', '').strip()[:50] or 'Неизвестное издательство'
@@ -693,7 +693,7 @@ def books_manage_view(request):
 
             elif act == 'update':
                 isbn = request.POST.get('isbn')
-                price = float(request.POST.get('price'))
+                price = round(float(request.POST.get('price')), 2)
                 qty = int(request.POST.get('quantity'))
                 book = Book.objects.get(isbn=isbn)
                 book.price = price

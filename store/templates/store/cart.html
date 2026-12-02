@@ -33,8 +33,8 @@
                         <td><b>{{ item.book.title }}</b></td>
                         <td>{{ item.book.isbn }}</td>
                         <td>{{ item.quantity }} шт.</td>
-                        <td>{{ item.price }} BYN</td>
-                        <td><b>{{ item.subtotal }} BYN</b></td>
+                        <td>{{ item.price|floatformat:2 }} BYN</td>
+                        <td><b>{{ item.subtotal|floatformat:2 }} BYN</b></td>
                         <td>
                             <a href="{% url 'remove_from_cart' item.id %}" class="btn btn_outline btn_small">Убрать</a>
                         </td>
@@ -44,7 +44,7 @@
             </table>
 
             <div class="checkout_panel">
-                <div class="checkout_total">Итого к оплате: {{ total_sum }} BYN</div>
+                <div class="checkout_total">Итого к оплате: {{ total_sum|floatformat:2 }} BYN</div>
                 <form method="POST" action="{% url 'checkout' %}" class="checkout_form">
                     {% csrf_token %}
                     <label for="delivery_method">Способ получения:</label>

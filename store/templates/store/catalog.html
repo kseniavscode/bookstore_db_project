@@ -35,7 +35,7 @@
         </p>
 
         <div class="book_card_footer">
-            <span class="book_price">{{ book.5 }} BYN</span>
+            <span class="book_price">{{ book.5|floatformat:2 }} BYN</span>
             {% if request.session.username %}
                 {% if book.6 > 0 %}
                     <a href="{% url 'add_to_cart' book.0 %}" class="btn btn_burgundy btn_small">В корзину</a>

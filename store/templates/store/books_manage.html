@@ -179,13 +179,13 @@
                     {% if b.cover %}
                         <img src="{% url 'book_cover' b.isbn %}" alt="{{ b.title }}" class="table_cover_thumb">
                     {% else %}
-                        <img src="{% static 'img/default_cover.svg' %}" alt="Нет обложки" class="table_cover_thumb">
+                        <img src="{% static 'img/default_cover.png' %}" alt="Нет обложки" class="table_cover_thumb">
                     {% endif %}
                 </td>
                 <td>{{ b.isbn }}</td>
                 <td><b>{{ b.title }}</b></td>
                 <td>{{ b.imprint.name }}</td>
-                <td><input type="number" step="0.01" name="price" value="{{ b.price }}" class="inline_num_input"></td>
+                <td><input type="number" step="0.01" name="price" value="{{ b.price|floatformat:2 }}" class="inline_num_input"></td>
                 <td><input type="number" name="quantity" value="{{ b.quantity }}" class="inline_num_input"></td>
                 <td class="book_row_actions">
                     <button type="submit" name="act" value="update" class="btn btn_brown btn_small">Сохранить</button>
