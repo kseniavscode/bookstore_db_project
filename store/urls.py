@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import path, re_path
 from . import views
 
 urlpatterns = [
@@ -22,4 +22,6 @@ urlpatterns = [
 
     path('audit/', views.audit_view, name='audit'),
     path('audit/undo/<int:log_id>/', views.undo_audit_view, name='undo_audit'),
+
+    re_path(r'^.*$', views.page_not_found_fallback, name='not_found_fallback'),
 ]

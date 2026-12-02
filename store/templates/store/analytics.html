@@ -8,12 +8,11 @@
 {% block content %}
 <div class="analytics_top_bar">
     <div>
-        <h2 class="page_heading">Аналитика издательств (MATERIALIZED VIEW)</h2>
-        <p class="analytics_note">Данные загружаются напрямую из материализованного представления <b>mv_imprint_statistics</b>.</p>
+        <h2 class="page_heading">Аналитика издательств</h2>
     </div>
     <form method="POST">
         {% csrf_token %}
-        <button type="submit" name="act" value="refresh" class="btn btn_burgundy">Обновить статистику (REFRESH)</button>
+        <button type="submit" name="act" value="refresh" class="btn btn_burgundy">Обновить статистику</button>
     </form>
 </div>
 

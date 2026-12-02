@@ -18,6 +18,10 @@ import urllib.request
 import urllib.parse
 import urllib.error
 
+def page_not_found_fallback(request, exception=None):
+    request.session['flash_err'] = 'Запрошенная страница не существует. Вы перенаправлены в каталог.'
+    return redirect('catalog')
+
 def log_action(user_id, action, object_type, details, object_id=None):
     AuditLog.objects.create(
         user_id=user_id,
@@ -329,7 +333,8 @@ def add_to_waitlist_view(request, isbn):
 # 4. УПРАВЛЕНИЕ СОТРУДНИКАМИ / ПОЛЬЗОВАТЕЛЯМИ (Только Admin)
 def staff_view(request):
     if request.session.get('role') != 'Admin':
-        return redirect('login')
+        request.session['flash_err'] = 'Раздел управления сотрудниками доступен только администратору.'
+        return redirect('catalog')
 
     admin_id = request.session.get('user_id')
     message = None
@@ -388,7 +393,8 @@ def staff_view(request):
 # 5. ПОДТВЕРЖДЕНИЕ ЗАКАЗОВ (Admin и Manager, использует индекс idx_order_status и VIEW v_client_orders)
 def orders_view(request):
     if request.session.get('role') not in ['Admin', 'Manager']:
-        return redirect('login')
+        request.session['flash_err'] = 'Раздел управления заказами доступен только администратору и менеджеру.'
+        return redirect('catalog')
 
     staff_id = request.session.get('user_id')
     message = None
@@ -597,7 +603,8 @@ def lookup_isbn_view(request):
 # УПРАВЛЕНИЕ КНИГАМИ (как в реальном магазине: приёмка по ISBN, несколько авторов/жанров, обложка)
 def books_manage_view(request):
     if request.session.get('role') not in ['Admin', 'Manager']:
-        return redirect('login')
+        request.session['flash_err'] = 'Управление складом и каталогом доступно только персоналу.'
+        return redirect('catalog')
 
     staff_id = request.session.get('user_id')
     message = None
@@ -741,13 +748,14 @@ def books_manage_view(request):
 # 7. АНАЛИТИКА: MATERIALIZED VIEW (Admin и Manager)
 def analytics_view(request):
     if request.session.get('role') not in ['Admin', 'Manager']:
-        return redirect('login')
+        request.session['flash_err'] = 'Доступ к финансовой аналитике ограничен.'
+        return redirect('catalog')
 
     message = None
     if request.method == 'POST' and request.POST.get('act') == 'refresh':
         with connection.cursor() as cursor:
             cursor.execute('REFRESH MATERIALIZED VIEW mv_imprint_statistics;')
-        log_action(request.session.get('user_id'), 'REFRESH', 'materialized_view', 'Обновлено представление mv_imprint_statistics')
+        log_action(request.session.get('user_id'), 'REFRESH', 'mat_view', 'Обновлено представление mv_imprint_statistics')
         message = 'Материализованное представление успешно обновлено (REFRESH MATERIALIZED VIEW)!'
 
     with connection.cursor() as cursor:
@@ -758,7 +766,8 @@ def analytics_view(request):
 
 def audit_view(request):
     if request.session.get('role') != 'Admin':
-        return redirect('login')
+        request.session['flash_err'] = 'Журнал аудита безопасности доступен исключительно администратору.'
+        return redirect('catalog')
 
     message = request.session.pop('flash_msg', None)
     error = request.session.pop('flash_err', None)
@@ -781,7 +790,8 @@ def audit_view(request):
 
 def undo_audit_view(request, log_id):
     if request.session.get('role') != 'Admin' or request.method != 'POST':
-        return redirect('login')
+        request.session['flash_err'] = 'Отмена действий аудита доступна только администратору.'
+        return redirect('catalog')
 
     admin_id = request.session.get('user_id')
     try:

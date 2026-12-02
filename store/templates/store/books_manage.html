@@ -27,7 +27,7 @@
 
         <!-- Шаг 1: Поиск по ISBN -->
         <div class="isbn_lookup_box">
-            <label class="field_label_sm" for="isbnLookupInput">Поиск по ISBN или названию книги (БД + Open Library API)</label>
+            <label class="field_label_sm" for="isbnLookupInput">Поиск по ISBN или названию книги</label>
             <div class="isbn_lookup_row">
                 <input type="text" id="isbnLookupInput" class="inline_input_sm" placeholder="Например: 9780316310277 или Harry Potter">
                 <button type="button" id="lookupIsbnBtn" class="btn btn_brown btn_small">Найти</button>
@@ -131,7 +131,7 @@
                     </div>
 
                     <div class="form_block_sm">
-                        <label class="field_label_sm">Жанры (можно выбрать несколько)</label>
+                        <label class="field_label_sm">Жанры</label>
                         <div class="genres_pills">
                             {% for g in genres %}
                             <label class="genre_checkbox_label">
